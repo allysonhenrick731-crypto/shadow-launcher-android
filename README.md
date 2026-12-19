@@ -14,10 +14,10 @@ gradle assembleDebug
 
 O APK de depuracao fica em `app/build/outputs/apk/debug/app-debug.apk`.
 
-## Baixar APK pelo GitHub
+## Baixar APK e ZIP pelo GitHub
 
-- Cada push em `main` publica o APK como artifact na execucao de **Actions > Build Android APK**.
-- Para publicar um APK na pagina **Releases**, crie e envie uma tag `v*`, por exemplo `v0.1.0`. O workflow compila e anexa o APK automaticamente.
+- Cada push em `main` publica APK e ZIP como artifact na execucao de **Actions > Build Android APK**.
+- Para publicar os dois arquivos na pagina **Releases**, crie e envie uma tag `v*`, por exemplo `v0.1.0`. O workflow compila e anexa o APK e um ZIP contendo esse APK.
 
 ## Recursos atuais
 
