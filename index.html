@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Shadow Launcher: projeto leve para Android com foco em telas de alta taxa de atualizacao.">
+  <meta name="theme-color" content="#10111a">
+  <title>Shadow Launcher — Downloads</title>
+  <style>
+    :root { color-scheme: dark; --bg: #10111a; --panel: #1c1d2b; --text: #f7f7ff; --muted: #a7a9bd; --accent: #948dff; --line: #303146; }
+    * { box-sizing: border-box; }
+    body { margin: 0; min-height: 100vh; background: radial-gradient(ellipse at 75% 0, #29254b 0, transparent 38rem), var(--bg); color: var(--text); font: 16px/1.6 system-ui, sans-serif; }
+    main { width: min(920px, calc(100% - 32px)); margin: 0 auto; padding: 48px 0 64px; }
+    .brand { color: var(--accent); font-size: .8rem; font-weight: 800; letter-spacing: .18em; text-transform: uppercase; }
+    h1 { margin: 8px 0 12px; font-size: clamp(2.5rem, 8vw, 4rem); line-height: 1.05; letter-spacing: -.05em; }
+    h2 { margin: 0 0 12px; font-size: 1.3rem; }
+    p { color: var(--muted); }
+    .intro { max-width: 650px; font-size: 1.15rem; }
+    .tag { display: inline-block; margin: 10px 0 28px; padding: 4px 10px; border: 1px solid #625bb3; border-radius: 999px; color: #d3d0ff; font-size: .8rem; }
+    .panel { margin-top: 20px; padding: 24px; border: 1px solid var(--line); border-radius: 18px; background: color-mix(in srgb, var(--panel) 94%, transparent); }
+    .downloads { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 18px; }
+    .downloads a, .secondary { display: inline-block; padding: 11px 16px; border: 1px solid #625bb3; border-radius: 10px; color: var(--text); text-decoration: none; font-weight: 700; }
+    .downloads a:hover, .secondary:hover { background: #302d51; }
+    .status { margin: 8px 0 0; }
+    .fine { margin-top: 26px; font-size: .88rem; }
+    footer { margin-top: 30px; color: var(--muted); font-size: .85rem; }
+    footer a { color: var(--accent); }
+  </style>
+</head>
+<body>
+  <main>
+    <div class="brand">Shadow Launcher</div>
+    <h1>Minecraft Java<br>no Android</h1>
+    <p class="intro">Projeto em desenvolvimento, com uma interface Android nativa e foco em leveza e telas de alta taxa de atualizacao.</p>
+    <span class="tag">Versao inicial · runtime Java ainda nao incluido</span>
+
+    <section class="panel" aria-labelledby="download-title">
+      <h2 id="download-title">Downloads</h2>
+      <p id="release-status" class="status" role="status" aria-live="polite">Procurando a versao mais recente...</p>
+      <div id="release-assets" class="downloads"></div>
+      <p class="fine">A preferencia de 90/120 Hz depende do aparelho e do Android; ela nao garante a mesma taxa de FPS. Esta versao ainda nao inicia o Minecraft Java.</p>
+    </section>
+
+    <section class="panel">
+      <h2>Codigo-fonte e atualizacoes</h2>
+      <p>Acompanhe o codigo, o historico de compilacao e as futuras versoes no GitHub.</p>
+      <a class="secondary" href="https://github.com/allysonhenrick731-crypto/shadow-launcher-android">Abrir repositorio</a>
+    </section>
+
+    <footer>Projeto independente, nao afiliado a Mojang ou Microsoft. Minecraft e uma marca de seus respectivos proprietarios.</footer>
+  </main>
+  <script>
+    const repo = "allysonhenrick731-crypto/shadow-launcher-android";
+    const status = document.getElementById("release-status");
+    const assets = document.getElementById("release-assets");
+
+    fetch(`https://api.github.com/repos/${repo}/releases/latest`, {
+      headers: { Accept: "application/vnd.github+json" }
+    })
+      .then(async response => {
+        if (response.status === 404) return null;
+        if (!response.ok) throw new Error(`GitHub API retornou ${response.status}`);
+        return response.json();
+      })
+      .then(release => {
+        if (!release) {
+          status.textContent = "Ainda nao ha uma release publicada. Consulte o andamento da compilacao no GitHub.";
+          const link = document.createElement("a");
+          link.href = `https://github.com/${repo}/actions`;
+          link.textContent = "Ver compilacoes";
+          assets.append(link);
+          return;
+        }
+        status.textContent = `Versao ${release.tag_name}`;
+        const downloads = release.assets.filter(asset => /\\.(apk|zip)$/i.test(asset.name));
+        if (downloads.length === 0) {
+          status.textContent += " — arquivos de download ainda nao disponiveis.";
+          return;
+        }
+        for (const asset of downloads) {
+          const link = document.createElement("a");
+          link.href = asset.browser_download_url;
+          link.textContent = asset.name.toLowerCase().endsWith(".apk") ? "Baixar APK" : "Baixar ZIP";
+          link.setAttribute("download", asset.name);
+          assets.append(link);
+        }
+      })
+      .catch(error => {
+        status.textContent = "Nao foi possivel carregar os downloads agora.";
+        console.error(error);
+      });
+  </script>
+</body>
+</html>
