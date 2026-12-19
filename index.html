@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Shadow Launcher: projeto leve para Android com foco em telas de alta taxa de atualizacao.">
+  <meta name="description" content="Shadow Launcher: projeto leve para Android com foco em telas de alta taxa de atualização.">
   <meta name="theme-color" content="#10111a">
   <title>Shadow Launcher — Downloads</title>
   <style>
@@ -31,23 +31,23 @@
   <main>
     <div class="brand">Shadow Launcher</div>
     <h1>Minecraft Java<br>no Android</h1>
-    <p class="intro">Projeto em desenvolvimento, com uma interface Android nativa e foco em leveza e telas de alta taxa de atualizacao.</p>
-    <span class="tag">Versao inicial · runtime Java ainda nao incluido</span>
+    <p class="intro">Projeto em desenvolvimento, com uma interface Android nativa e foco em leveza e telas de alta taxa de atualização.</p>
+    <span class="tag">Versão inicial · runtime Java ainda não incluído</span>
 
     <section class="panel" aria-labelledby="download-title">
       <h2 id="download-title">Downloads</h2>
-      <p id="release-status" class="status" role="status" aria-live="polite">Procurando a versao mais recente...</p>
+      <p id="release-status" class="status" role="status" aria-live="polite">Procurando a versão mais recente...</p>
       <div id="release-assets" class="downloads"></div>
-      <p class="fine">A preferencia de 90/120 Hz depende do aparelho e do Android; ela nao garante a mesma taxa de FPS. Esta versao ainda nao inicia o Minecraft Java.</p>
+      <p class="fine">A preferência de 90/120 Hz depende do aparelho e do Android; ela não garante a mesma taxa de FPS. Esta versão ainda não inicia o Minecraft Java.</p>
     </section>
 
     <section class="panel">
-      <h2>Codigo-fonte e atualizacoes</h2>
-      <p>Acompanhe o codigo, o historico de compilacao e as futuras versoes no GitHub.</p>
-      <a class="secondary" href="https://github.com/allysonhenrick731-crypto/shadow-launcher-android">Abrir repositorio</a>
+      <h2>Código-fonte e atualizações</h2>
+      <p>Acompanhe o código, o histórico de compilação e as futuras versões no GitHub.</p>
+      <a class="secondary" href="https://github.com/allysonhenrick731-crypto/shadow-launcher-android">Abrir repositório</a>
     </section>
 
-    <footer>Projeto independente, nao afiliado a Mojang ou Microsoft. Minecraft e uma marca de seus respectivos proprietarios.</footer>
+    <footer>Projeto independente, não afiliado à Mojang ou Microsoft. Minecraft é uma marca de seus respectivos proprietários.</footer>
   </main>
   <script>
     const repo = "allysonhenrick731-crypto/shadow-launcher-android";
@@ -64,17 +64,17 @@
       })
       .then(release => {
         if (!release) {
-          status.textContent = "Ainda nao ha uma release publicada. Consulte o andamento da compilacao no GitHub.";
+          status.textContent = "Ainda não há uma release publicada. Consulte o andamento da compilação no GitHub.";
           const link = document.createElement("a");
           link.href = `https://github.com/${repo}/actions`;
-          link.textContent = "Ver compilacoes";
+          link.textContent = "Ver compilações";
           assets.append(link);
           return;
         }
-        status.textContent = `Versao ${release.tag_name}`;
-        const downloads = release.assets.filter(asset => /\\.(apk|zip)$/i.test(asset.name));
+        status.textContent = `Versão ${release.tag_name}`;
+        const downloads = release.assets.filter(asset => /\.(apk|zip)$/i.test(asset.name));
         if (downloads.length === 0) {
-          status.textContent += " — arquivos de download ainda nao disponiveis.";
+          status.textContent += " — arquivos de download ainda não disponíveis.";
           return;
         }
         for (const asset of downloads) {
@@ -86,7 +86,7 @@
         }
       })
       .catch(error => {
-        status.textContent = "Nao foi possivel carregar os downloads agora.";
+        status.textContent = "Não foi possível carregar os downloads agora.";
         console.error(error);
       });
   </script>
