@@ -35,15 +35,20 @@ jobs:
       - name: Build debug APK
         run: gradle --no-daemon assembleDebug
 
-      - name: Upload APK artifact
+      - name: Package APK as ZIP
+        run: zip -j "app/build/outputs/apk/debug/shadow-launcher-${GITHUB_REF_NAME}.zip" app/build/outputs/apk/debug/app-debug.apk
+
+      - name: Upload APK and ZIP artifacts
         uses: actions/upload-artifact@v4
         with:
-          name: shadow-launcher-debug-apk
-          path: app/build/outputs/apk/debug/app-debug.apk
+          name: shadow-launcher-apk-and-zip
+          path: |
+            app/build/outputs/apk/debug/app-debug.apk
+            app/build/outputs/apk/debug/shadow-launcher-*.zip
           if-no-files-found: error
 
-      - name: Publish APK release
+      - name: Publish APK and ZIP release
         if: startsWith(github.ref, 'refs/tags/')
         env:
           GH_TOKEN: ${{ github.token }}
-        run: gh release create "${GITHUB_REF_NAME}" app/build/outputs/apk/debug/app-debug.apk --title "Shadow Launcher ${GITHUB_REF_NAME}" --notes "APK de depuracao compilado automaticamente para esta versao."
+        run: gh release create "${GITHUB_REF_NAME}" app/build/outputs/apk/debug/app-debug.apk "app/build/outputs/apk/debug/shadow-launcher-${GITHUB_REF_NAME}.zip" --title "Shadow Launcher ${GITHUB_REF_NAME}" --notes "APK de depuracao e ZIP contendo o APK."
